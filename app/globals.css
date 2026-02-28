@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-900: #0f1b2d;
+  --navy-800: #1a2a42;
+  --navy-700: #273f63;
+  --navy-600: #345484;
+  --navy-50: #f0f3f8;
+  --accent: #c9a227;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Letter editor textarea */
+.letter-editor {
+  font-family: 'Calibri', 'Georgia', serif;
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  min-height: 500px;
+  resize: vertical;
+}
+
+.letter-editor:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--navy-600);
+}
+
+/* Step indicator */
+.step-dot {
+  transition: all 0.3s ease;
+}
+
+.step-dot.active {
+  background-color: var(--navy-700);
+  transform: scale(1.2);
+}
+
+.step-dot.completed {
+  background-color: var(--navy-700);
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Loading dots */
+@keyframes pulse-dot {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+.loading-dot {
+  animation: pulse-dot 1.4s infinite ease-in-out both;
+}
+
+.loading-dot:nth-child(1) { animation-delay: -0.32s; }
+.loading-dot:nth-child(2) { animation-delay: -0.16s; }
+.loading-dot:nth-child(3) { animation-delay: 0s; }
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+  .letter-editor { border: none !important; box-shadow: none !important; }
+}
