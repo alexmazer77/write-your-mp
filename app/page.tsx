@@ -15,6 +15,7 @@ function NavBar() {
           <a href="#problem" className="hover:text-white transition">The Problem</a>
           <a href="#solution" className="hover:text-white transition">The Solution</a>
           <a href="#calculator" className="hover:text-white transition">Calculator</a>
+          <a href="#press" className="hover:text-white transition">Press</a>
           <a href="#faq" className="hover:text-white transition">FAQ</a>
         </div>
         <Link
@@ -421,6 +422,155 @@ function FAQSection() {
   );
 }
 
+function PressSection() {
+  const articles = [
+    {
+      title: 'A tax credit for small business workplace retirement plans',
+      outlet: 'The Globe and Mail',
+      url: 'https://www.theglobeandmail.com/investing/personal-finance/retirement/article-tax-credit-small-business-workplace-retirement/',
+      logo: 'https://www.theglobeandmail.com/pf/resources/assets/meta/favicon.ico',
+      color: '#1a1a1a',
+    },
+    {
+      title: 'Canada\'s pension gap threatens retirement security',
+      outlet: 'Financial Post',
+      url: 'https://financialpost.com/news/canada-pension-gap-threatens-retirement-security',
+      logo: 'https://financialpost.com/pf/resources/assets/meta/favicon.ico',
+      color: '#c41200',
+    },
+    {
+      title: 'Tax credit could spur SMEs to offer workplace retirement plans',
+      outlet: 'Benefits Canada',
+      url: 'https://www.benefitscanada.com/pensions/retirement/tax-credit-could-spur-smes-to-offer-workplace-retirement-plans-report/',
+      logo: 'https://www.benefitscanada.com/favicon.ico',
+      color: '#0057a8',
+    },
+    {
+      title: 'C.D. Howe report floats tax credit for small employers to offer retirement plans',
+      outlet: 'Investment Executive',
+      url: 'https://www.investmentexecutive.com/news/c-d-howe-report-floats-tax-credit-for-small-employers-to-offer-retirement-plans/',
+      logo: 'https://www.investmentexecutive.com/favicon.ico',
+      color: '#003366',
+    },
+    {
+      title: 'Closing Canada\'s retirement gap: A tax credit advisors should be watching',
+      outlet: 'Wealth Professional',
+      url: 'https://www.wealthprofessional.ca/news/industry-news/closing-canadas-retirement-gap-a-tax-credit-advisors-should-be-watching/391542',
+      logo: 'https://cdn-res.keymedia.com/cms/images/wp/favicon-32x32.png',
+      color: '#1a3c6e',
+    },
+    {
+      title: 'Et si votre employeur vous aidait \u00e0 \u00e9pargner?',
+      outlet: 'La Presse',
+      url: 'https://www.lapresse.ca/affaires/finances-personnelles/2026-02-22/et-si-votre-employeur-vous-aidait-a-epargner.php',
+      logo: 'https://www.lapresse.ca/favicon.ico',
+      color: '#e30613',
+    },
+    {
+      title: 'Small employer retirement plan tax credit coverage',
+      outlet: 'Benefits and Pensions Monitor',
+      url: 'https://www.benefitsandpensionsmonitor.com/',
+      logo: 'https://www.benefitsandpensionsmonitor.com/favicon.ico',
+      color: '#003087',
+    },
+  ];
+
+  return (
+    <section id="press" className="py-20 bg-white">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">In the News</h2>
+          <p className="mt-4 text-lg text-gray-600">
+            Coverage of the Small Employer Retirement Plan Tax Credit proposal.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {articles.map((article) => (
+            <a
+              key={article.url}
+              href={article.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-gray-50 hover:bg-white rounded-xl p-5 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all"
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <div
+                  className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden bg-white border border-gray-200"
+                >
+                  <img
+                    src={article.logo}
+                    alt={article.outlet}
+                    className="w-5 h-5 object-contain"
+                    onError={(e) => {
+                      const parent = (e.target as HTMLImageElement).parentElement;
+                      if (parent) {
+                        parent.innerHTML = `<span style="color: ${article.color}; font-weight: 700; font-size: 14px;">${article.outlet.charAt(0)}</span>`;
+                      }
+                    }}
+                  />
+                </div>
+                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
+                  {article.outlet}
+                </span>
+              </div>
+              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[#273f63] transition leading-snug">
+                {article.title}
+              </h3>
+              <div className="mt-3 text-xs text-[#273f63] font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                Read article
+                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ResearchSection() {
+  return (
+    <section className="py-20 bg-gray-50">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+          <div className="md:flex">
+            <div className="md:w-1/3 bg-gradient-to-br from-[#0f1b2d] to-[#1a3a5c] p-8 flex flex-col justify-center items-center text-center text-white">
+              <div className="text-xs uppercase tracking-widest text-blue-300 mb-2">C.D. Howe Institute</div>
+              <div className="text-lg font-bold">Commentary</div>
+              <div className="text-4xl font-bold mt-1">No. 704</div>
+              <div className="text-sm text-blue-200 mt-3">February 2026</div>
+            </div>
+            <div className="md:w-2/3 p-8">
+              <h3 className="text-xl font-bold text-gray-900">
+                Spreading the Benefits: A Targeted Tax Credit Is Needed to Expand Retirement Plan Coverage in Canada&apos;s Private Sector
+              </h3>
+              <p className="text-sm text-gray-500 mt-2">By Keith Ambachtsheer and Alex Mazer</p>
+              <p className="text-gray-600 mt-4 text-sm leading-relaxed">
+                This paper examines the growing gap in private-sector pension coverage and proposes
+                the Small Employer Retirement Plan Tax Credit (SERPTC) to reduce cost barriers
+                for employers and expand access to workplace retirement plans.
+              </p>
+              <a
+                href="/cd-howe-commentary-704.pdf"
+                download
+                className="mt-6 inline-flex items-center gap-2 bg-[#273f63] text-white font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-[#1a2a42] transition"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Download the Full Paper (PDF)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function CTASection() {
   return (
     <section className="py-20 bg-gradient-to-br from-[#0f1b2d] to-[#1a3a5c] text-white">
@@ -485,6 +635,8 @@ export default function LandingPage() {
       <USPrecedentSection />
       <BusinessCaseSection />
       <CalculatorSection />
+      <PressSection />
+      <ResearchSection />
       <FAQSection />
       <CTASection />
       <Footer />

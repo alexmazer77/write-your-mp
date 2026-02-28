@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback } from 'react';
+import Link from 'next/link';
 import { UserInfo, MPInfo, PROVINCES, ROLE_OPTIONS } from '@/lib/types';
 import StepIndicator from '@/components/StepIndicator';
 import HeroSection from '@/components/HeroSection';
@@ -160,6 +161,17 @@ export default function Home() {
       <HeroSection />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 -mt-16 relative z-10">
+        {/* Back to main site */}
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-sm text-white/80 hover:text-white mb-4 no-print transition"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+          Back to RetirementForAll.ca
+        </Link>
+
         <div className="bg-white rounded-xl shadow-lg overflow-hidden">
           {/* Step indicator */}
           <div className="px-6 pt-6 no-print">
