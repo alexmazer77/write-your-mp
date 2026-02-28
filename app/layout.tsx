@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Write Your MP | Support the Small Employer Retirement Plan Tax Credit',
+  title: 'RetirementForAll.ca | Close Canada\'s Retirement Coverage Gap',
   description:
-    'Write to your Member of Parliament in support of the Small Employer Retirement Plan Tax Credit (SERPTC). Help close Canada\'s retirement coverage gap.',
+    '9 million Canadian workers lack a workplace retirement plan. Support the Small Employer Retirement Plan Tax Credit — write to your MP today.',
   openGraph: {
-    title: 'Write Your MP | Support the Small Employer Retirement Plan Tax Credit',
+    title: 'RetirementForAll.ca | Close Canada\'s Retirement Coverage Gap',
     description:
-      'More than 9 million Canadian employees lack access to a workplace retirement plan. Write to your MP to support the SERPTC.',
+      '9 million Canadian workers lack a workplace retirement plan. Support the Small Employer Retirement Plan Tax Credit.',
     type: 'website',
   },
 };
